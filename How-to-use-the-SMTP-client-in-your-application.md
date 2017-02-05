@@ -1,7 +1,7 @@
 Here's a quick tutorial on how to integrate Jed SMTP Client to your C++ Application.
 
-1. The first step is to download and build the Jed SMTP Client library.
-2. In your project create a folder Dependencies that will hold the dll file, the lib file and the headers files of the Jed SMTP Client library.
+* The first step is to download and build the Jed SMTP Client library.
+* In your project create a folder Dependencies that will hold the dll file, the lib file and the headers files of the Jed SMTP Client library.
 
 >MyProject
 
@@ -17,4 +17,6 @@ Here's a quick tutorial on how to integrate Jed SMTP Client to your C++ Applicat
 >     ------jed_smtp_client
 >     --------SMTPClient.lib
 
-3. 
+* In your IDE, add the include and lib folder in your project properties.For example in Visual Studio add __$(ProjectDir)\Dependencies\include__ in the __Include Directories__ and __$(ProjectDir)\Dependencies\lib__ in the __Library Directories__.
+
+* Add __jed_smtp_client\SMTPClient.lib__ as an additional dependency in the linker option of your project.
