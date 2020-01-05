@@ -19,6 +19,14 @@ the compiler environment of your choice. You can either build CPP-SMTPClient-lib
 standalone project or it can be incorporated into an existing CMake build for
 another project.
 
+#### Windows and OpenSSL (for CPP-SMTPClient-library version 1.1.0 and later)
+CPP-SMTPClient-library require OpenSSL so you can download one the precompiled version here: https://www.npcglib.org/~stathis/blog/precompiled-openssl/. 
+
+You must also set 3 environment variables in Windows to the location of your OpenSSL installation :
+- OPENSSL_ROOT_DIR -> Ex: C:\openssl-1.1.0f-vs2017
+- OPENSSL_INCLUDE_DIR -> Ex: C:\openssl-1.1.0f-vs2017\include64
+- OPENSSL_CRYPTO_LIBRARY -> Ex: C:\openssl-1.1.0f-vs2017\lib64
+
 #### Standalone CMake Project
 
 When building CPP-SMTPClient-library as a standalone project, the typical workflow starts
@@ -110,6 +118,10 @@ add_subdirectory(${CMAKE_CURRENT_BINARY_DIR}/smtpclientlibrary-src
                  EXCLUDE_FROM_ALL)
 
 include_directories(${CMAKE_CURRENT_BINARY_DIR}/smtpclientlibrary-src/src)
+
+# If you are on Windows, uncomment the 2 following lines:
+#include_directories($ENV{OPENSSL_INCLUDE_DIR})
+#link_directories($ENV{OPENSSL_CRYPTO_LIBRARY})
 
 # Now simply link against smtpclient as needed. Eg
 add_executable(example example.cpp)
