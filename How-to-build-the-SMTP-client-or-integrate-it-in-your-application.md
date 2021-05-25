@@ -8,8 +8,7 @@ depends on which build system you use, and is usually straightforward.
 
 ### Build with CMake
 
-CPP-SMTPClient-library comes with a CMake build script (
-[CMakeLists.txt](https://github.com/jeremydumais/CPP-SMTPClient-library/blob/master/CMakeLists.txt))
+CPP-SMTPClient-library comes with a CMake build script ([CMakeLists.txt](https://github.com/jeremydumais/CPP-SMTPClient-library/blob/master/CMakeLists.txt))
 that can be used on a wide range of platforms ("C" stands for cross-platform.).
 If you don't have CMake installed already, you can download it for free from
 <http://www.cmake.org/>.
