@@ -1,8 +1,9 @@
 ## Documentation
 ### Classes
 
-- [SSLSmtpClient](#sslsmtpclient-class)
 - [SmtpClient](#smtpclient-class)
+- [ForcedSecureSMTPClient](#forcedsecuresmtpclient-class)
+- [OpportunisticSecureSMTPClient](#opportunisticsecuresmtpclient-class)
 - [MessageAddress](#messageaddress-class)
 - [Attachment](#attachment-class)
 - [PlaintextMessage](#plaintextmessage-class)
@@ -10,30 +11,9 @@
 - [Credential](#credential-class)
 
 ------
+<br />
 
-#### SSLSmtpClient class
-##### *OpenSSL is required
-
-##### Available methods
-```c++
-SSLSmtpClient(const char *pServerName, unsigned int pPort);
-unsigned int getCommandTimeout() const;
-const char *getCommunicationLog() const;
-const Credential *getCredentials() const;
-const char *getServerName() const;
-unsigned int getServerPort() const;
-int sendMail(const Message &pMsg);
-void setCommandTimeout(unsigned int pTimeOutInSeconds);
-void setCredentials(const Credential &pCredential);
-void setServerName(const char *pServerName);
-void setServerPort(unsigned int pPort);
-```
-
-##### sendMail method Return Codes
-
-See the files [socketerrors.h](https://github.com/jeremydumais/CPP-SMTPClient-library/blob/master/socketerrors.h), [sslerrors.h](https://github.com/jeremydumais/CPP-SMTPClient-library/blob/master/sslerrors.h) and [smtpclienterrors.h](https://github.com/jeremydumais/CPP-SMTPClient-library/blob/master/smtpclienterrors.h)
-
-#### SmtpClient class
+## SmtpClient class
 
 ##### Available methods
 ```c++
@@ -50,7 +30,7 @@ void setServerName(const char *pServerName);
 void setServerPort(unsigned int pPort);
 ```
 
-##### sendMail method Return Codes
+##### SmtpClient sendMail method Return Codes
 
 | Code  | Status Text
 |-------|-----------------------------------------------------
@@ -62,7 +42,57 @@ void setServerPort(unsigned int pPort);
 |   5   | Socket send error. See the send error via cerr
 |   6   | Unable to load the attachment
 
-#### MessageAddress class
+<br />
+
+## ForcedSecureSMTPClient class
+##### *OpenSSL is required
+
+##### Available methods
+```c++
+ForcedSecureSMTPClient(const char *pServerName, unsigned int pPort);
+unsigned int getCommandTimeout() const;
+const char *getCommunicationLog() const;
+const Credential *getCredentials() const;
+const char *getServerName() const;
+unsigned int getServerPort() const;
+int sendMail(const Message &pMsg);
+void setCommandTimeout(unsigned int pTimeOutInSeconds);
+void setCredentials(const Credential &pCredential);
+void setServerName(const char *pServerName);
+void setServerPort(unsigned int pPort);
+```
+
+##### ForcedSecureSMTPClient sendMail method Return Codes
+
+See the files [socketerrors.h](https://github.com/jeremydumais/CPP-SMTPClient-library/blob/master/src/socketerrors.h), [sslerrors.h](https://github.com/jeremydumais/CPP-SMTPClient-library/blob/master/src/sslerrors.h) and [smtpclienterrors.h](https://github.com/jeremydumais/CPP-SMTPClient-library/blob/master/src/smtpclienterrors.h)
+
+<br />
+
+## OpportunisticSecureSMTPClient class
+##### *OpenSSL is required
+
+##### Available methods
+```c++
+OpportunisticSecureSMTPClient(const char *pServerName, unsigned int pPort);
+unsigned int getCommandTimeout() const;
+const char *getCommunicationLog() const;
+const Credential *getCredentials() const;
+const char *getServerName() const;
+unsigned int getServerPort() const;
+int sendMail(const Message &pMsg);
+void setCommandTimeout(unsigned int pTimeOutInSeconds);
+void setCredentials(const Credential &pCredential);
+void setServerName(const char *pServerName);
+void setServerPort(unsigned int pPort);
+```
+
+##### OpportunisticSecureSMTPClient sendMail method Return Codes
+
+See the files [socketerrors.h](https://github.com/jeremydumais/CPP-SMTPClient-library/blob/master/src/socketerrors.h), [sslerrors.h](https://github.com/jeremydumais/CPP-SMTPClient-library/blob/master/src/sslerrors.h) and [smtpclienterrors.h](https://github.com/jeremydumais/CPP-SMTPClient-library/blob/master/src/smtpclienterrors.h)
+
+<br />
+
+## MessageAddress class
 
 ##### Available methods
 ```c++
@@ -72,7 +102,9 @@ const char *getEmailAddress() const;
 const char *getDisplayName() const;
 ```	
 
-#### Attachment class
+<br />
+
+## Attachment class
 
 ##### Available methods
 ```c++
@@ -83,7 +115,9 @@ const char *getBase64EncodedFile() const;
 const char *getMimeType() const;
 ```	
 
-#### PlaintextMessage class
+<br />
+
+## PlaintextMessage class
 
 ##### Available methods
 ```c++
@@ -120,7 +154,9 @@ Attachment **getAttachments() const;
 size_t getAttachmentsCount() const;
 ```	
 
-#### HTMLMessage class
+<br />
+
+## HTMLMessage class
 
 ##### Available methods
 ```c++
@@ -157,7 +193,9 @@ Attachment **getAttachments() const;
 size_t getAttachmentsCount() const;
 ```	
 
-#### Credential class
+<br />
+
+## Credential class
 
 ##### Available methods
 ```c++

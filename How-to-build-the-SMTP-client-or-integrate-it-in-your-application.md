@@ -1,12 +1,12 @@
-### Generic Build Instructions
+# Generic Build Instructions
 
-#### Setup
+## Setup
 
 To build CPP-SMTPClient-library, you need to tell your build
 system where to find its headers and source files. The exact way to do it
 depends on which build system you use, and is usually straightforward.
 
-### Build with CMake
+## Build with CMake
 
 CPP-SMTPClient-library comes with a CMake build script ([CMakeLists.txt](https://github.com/jeremydumais/CPP-SMTPClient-library/blob/master/CMakeLists.txt))
 that can be used on a wide range of platforms ("C" stands for cross-platform.).
@@ -19,30 +19,21 @@ standalone project or it can be incorporated into an existing CMake build for
 another project.
 
 #### Windows and OpenSSL (for CPP-SMTPClient-library version 1.1.0 and later)
-CPP-SMTPClient-library require OpenSSL so you can download one the precompiled version here: https://www.npcglib.org/~stathis/blog/precompiled-openssl/. 
+CPP-SMTPClient-library require OpenSSL so you can download one the precompiled version here: https://www.npcglib.org/~stathis/blog/precompiled-openssl/.
 
-You must also set 3 environment variables in Windows to the location of your OpenSSL installation :
-- OPENSSL_ROOT_DIR -> Ex: C:\openssl-1.1.0f-vs2017
-- OPENSSL_INCLUDE_DIR -> Ex: C:\openssl-1.1.0f-vs2017\include64
-- OPENSSL_CRYPTO_LIBRARY -> Ex: C:\openssl-1.1.0f-vs2017\lib64
+<br/>
 
-#### Standalone CMake Project
+## Standalone CMake Project
+<br/>
 
-When building CPP-SMTPClient-library as a standalone project, the typical workflow starts
-with:
+[Build the CPP-SMTPClient-library on Linux](https://github.com/jeremydumais/CPP-SMTPClient-library/wiki/Build-the-CPP-SMTPClient-library-on-Linux)
 
-    mkdir build       # Create a directory to hold the build output.
-    cd build
-    cmake ..  		  # Generate native build scripts.
+[Build the CPP-SMTPClient-library on Windows](https://github.com/jeremydumais/CPP-SMTPClient-library/wiki/Build-the-CPP-SMTPClient-library-on-Windows)
 
-If you are on a \*nix system, you should now see a Makefile in the current
-directory. Just type 'make' to build CPP-SMTPClient-library.
 
-If you use Windows and have Visual Studio installed, just click File -> Open -> Folder... 
-and the select the folder where you have downloaded CPP-SMTPClient-library. 
-You can then build them using Visual Studio.
+<br/>
 
-#### Incorporating Into An Existing CMake Project
+## Incorporating Into An Existing CMake Project
 
 If you want to use CPP-SMTPClient-library in a project which already uses CMake, then a more
 robust and flexible approach is to build CPP-SMTPClient-library as part of that project directly.
