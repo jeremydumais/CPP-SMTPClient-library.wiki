@@ -23,24 +23,21 @@ const char *getCommunicationLog() const;
 const Credential *getCredentials() const;
 const char *getServerName() const;
 unsigned int getServerPort() const;
-int sendMail(const Message &pMsg);
 void setCommandTimeout(unsigned int pTimeOutInSeconds);
 void setCredentials(const Credential &pCredential);
 void setServerName(const char *pServerName);
 void setServerPort(unsigned int pPort);
+void setKeepUsingBaseSendCommands(bool pValue);    
+static char *getErrorMessage(int errorCode); 
+static int getErrorMessage_r(int errorCode, 
+							 char *errorMessagePtr, 
+							 const size_t maxLength);
+int sendMail(const Message &pMsg);
 ```
 
 ##### SmtpClient sendMail method Return Codes
 
-| Code  | Status Text
-|-------|-----------------------------------------------------
-|   0   | Success
-|   1   | Socket startup error. See the return code via cerr
-|   2   | Socket getaddrinfo error. See the getaddrinfo return code via cerr
-|   3   | Socket connect error. See the connect return code via cerr
-|   4   | Socket close error. See the closesocket return code via cerr
-|   5   | Socket send error. See the send error via cerr
-|   6   | Unable to load the attachment
+See the files [socketerrors.h](https://github.com/jeremydumais/CPP-SMTPClient-library/blob/master/src/socketerrors.h) and [smtpclienterrors.h](https://github.com/jeremydumais/CPP-SMTPClient-library/blob/master/src/smtpclienterrors.h)
 
 <br />
 
@@ -55,11 +52,16 @@ const char *getCommunicationLog() const;
 const Credential *getCredentials() const;
 const char *getServerName() const;
 unsigned int getServerPort() const;
-int sendMail(const Message &pMsg);
 void setCommandTimeout(unsigned int pTimeOutInSeconds);
 void setCredentials(const Credential &pCredential);
 void setServerName(const char *pServerName);
 void setServerPort(unsigned int pPort);
+void setKeepUsingBaseSendCommands(bool pValue);    
+static char *getErrorMessage(int errorCode); 
+static int getErrorMessage_r(int errorCode, 
+							 char *errorMessagePtr, 
+							 const size_t maxLength);
+int sendMail(const Message &pMsg);
 ```
 
 ##### ForcedSecureSMTPClient sendMail method Return Codes
@@ -79,11 +81,16 @@ const char *getCommunicationLog() const;
 const Credential *getCredentials() const;
 const char *getServerName() const;
 unsigned int getServerPort() const;
-int sendMail(const Message &pMsg);
 void setCommandTimeout(unsigned int pTimeOutInSeconds);
 void setCredentials(const Credential &pCredential);
 void setServerName(const char *pServerName);
 void setServerPort(unsigned int pPort);
+void setKeepUsingBaseSendCommands(bool pValue);    
+static char *getErrorMessage(int errorCode); 
+static int getErrorMessage_r(int errorCode, 
+							 char *errorMessagePtr, 
+							 const size_t maxLength);
+int sendMail(const Message &pMsg);
 ```
 
 ##### OpportunisticSecureSMTPClient sendMail method Return Codes
