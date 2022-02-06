@@ -29,9 +29,7 @@ void setServerName(const char *pServerName);
 void setServerPort(unsigned int pPort);
 void setKeepUsingBaseSendCommands(bool pValue);    
 static char *getErrorMessage(int errorCode); 
-static int getErrorMessage_r(int errorCode, 
-							 char *errorMessagePtr, 
-							 const size_t maxLength);
+static int getErrorMessage_r(int errorCode, char *errorMessagePtr, const size_t maxLength);
 int sendMail(const Message &pMsg);
 ```
 
@@ -58,9 +56,7 @@ void setServerName(const char *pServerName);
 void setServerPort(unsigned int pPort);
 void setKeepUsingBaseSendCommands(bool pValue);    
 static char *getErrorMessage(int errorCode); 
-static int getErrorMessage_r(int errorCode, 
-							 char *errorMessagePtr, 
-							 const size_t maxLength);
+static int getErrorMessage_r(int errorCode, char *errorMessagePtr, const size_t maxLength);
 int sendMail(const Message &pMsg);
 ```
 
@@ -87,9 +83,7 @@ void setServerName(const char *pServerName);
 void setServerPort(unsigned int pPort);
 void setKeepUsingBaseSendCommands(bool pValue);    
 static char *getErrorMessage(int errorCode); 
-static int getErrorMessage_r(int errorCode, 
-							 char *errorMessagePtr, 
-							 const size_t maxLength);
+static int getErrorMessage_r(int errorCode, char *errorMessagePtr, const size_t maxLength);
 int sendMail(const Message &pMsg);
 ```
 
