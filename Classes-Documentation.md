@@ -1,208 +1,185 @@
-## Documentation
-### Classes
+# Classes documentation
 
-- [SmtpClient](#smtpclient-class)
-- [ForcedSecureSMTPClient](#forcedsecuresmtpclient-class)
+![From in version 1.1.5+](https://img.shields.io/badge/From_in_version-1.1.5+-green)
+
+## Class diagram
+
+[![Class diagram](https://github.com/jeremydumais/CPP-SMTPClient-library/raw/medias/images/class_diagram.png)](https://github.com/jeremydumais/CPP-SMTPClient-library/raw/medias/images/class_diagram.png)
+
+## Available classes
+
+*All classes are located in the jed_utils::cpp namespace*
+
 - [OpportunisticSecureSMTPClient](#opportunisticsecuresmtpclient-class)
+- [ForcedSecureSMTPClient](#forcedsecuresmtpclient-class)
+- [SmtpClient](#smtpclient-class)
 - [MessageAddress](#messageaddress-class)
 - [Attachment](#attachment-class)
 - [PlaintextMessage](#plaintextmessage-class)
 - [HTMLMessage](#htmlmessage-class)
 - [Credential](#credential-class)
 
-------
-<br />
+## OpportunisticSecureSMTPClient class
+
+*OpenSSL is required*
+
+### Available methods
+```c++
+OpportunisticSecureSMTPClient(const std::string &pServerName, unsigned int pPort);
+std::string getServerName() const;
+unsigned int getServerPort() const;
+unsigned int getCommandTimeout() const;
+std::string getCommunicationLog() const;
+const Credential *getCredentials() const;
+void setServerName(const std::string &pServerName);
+void setServerPort(unsigned int pPort);
+void setCommandTimeout(unsigned int pTimeOutInSeconds);
+void setCredentials(const Credential &pCredential);
+void setKeepUsingBaseSendCommands(bool pValue);
+static std::string getErrorMessage(int errorCode);
+static int getErrorMessage_r(int errorCode, std::string &errorMessage);
+int sendMail(const jed_utils::Message &pMsg);
+```
+
+### OpportunisticSecureSMTPClient sendMail method Return Codes
+
+See the files [socketerrors.h](https://github.com/jeremydumais/CPP-SMTPClient-library/blob/master/src/socketerrors.h), [sslerrors.h](https://github.com/jeremydumais/CPP-SMTPClient-library/blob/master/src/sslerrors.h) and [smtpclienterrors.h](https://github.com/jeremydumais/CPP-SMTPClient-library/blob/master/src/smtpclienterrors.h)
+
+## ForcedSecureSMTPClient class
+
+*OpenSSL is required*
+
+### Available methods
+
+```c++
+ForcedSecureSMTPClient(const std::string &pServerName, unsigned int pPort);
+std::string getServerName() const;
+unsigned int getServerPort() const;
+unsigned int getCommandTimeout() const;
+std::string getCommunicationLog() const;
+const Credential *getCredentials() const;
+void setServerName(const std::string &pServerName);
+void setServerPort(unsigned int pPort);
+void setCommandTimeout(unsigned int pTimeOutInSeconds);
+void setCredentials(const Credential &pCredential);
+void setKeepUsingBaseSendCommands(bool pValue);
+static std::string getErrorMessage(int errorCode);
+static int getErrorMessage_r(int errorCode, std::string &errorMessage);
+int sendMail(const Message &pMsg);
+```
+
+### ForcedSecureSMTPClient sendMail method Return Codes
+
+See the files [socketerrors.h](https://github.com/jeremydumais/CPP-SMTPClient-library/blob/master/src/socketerrors.h), [sslerrors.h](https://github.com/jeremydumais/CPP-SMTPClient-library/blob/master/src/sslerrors.h) and [smtpclienterrors.h](https://github.com/jeremydumais/CPP-SMTPClient-library/blob/master/src/smtpclienterrors.h)
 
 ## SmtpClient class
 
-##### Available methods
+### Available methods
+
 ```c++
-SmtpClient(const char *pServerName, unsigned int pPort);
-unsigned int getCommandTimeout() const;
-const char *getCommunicationLog() const;
-const Credential *getCredentials() const;
-const char *getServerName() const;
+SmtpClient(const std::string &pServerName, unsigned int pPort);
+std::string getServerName() const;
 unsigned int getServerPort() const;
+unsigned int getCommandTimeout() const;
+std::string getCommunicationLog() const;
+const Credential *getCredentials() const;
+void setServerName(const std::string &pServerName);
+void setServerPort(unsigned int pPort);
 void setCommandTimeout(unsigned int pTimeOutInSeconds);
 void setCredentials(const Credential &pCredential);
-void setServerName(const char *pServerName);
-void setServerPort(unsigned int pPort);
-void setKeepUsingBaseSendCommands(bool pValue);    
-static char *getErrorMessage(int errorCode); 
-static int getErrorMessage_r(int errorCode, char *errorMessagePtr, const size_t maxLength);
+void setKeepUsingBaseSendCommands(bool pValue);
+static std::string getErrorMessage(int errorCode);
+static int getErrorMessage_r(int errorCode, std::string &errorMessage);
 int sendMail(const Message &pMsg);
 ```
 
-##### SmtpClient sendMail method Return Codes
+### SmtpClient sendMail method Return Codes
 
 See the files [socketerrors.h](https://github.com/jeremydumais/CPP-SMTPClient-library/blob/master/src/socketerrors.h) and [smtpclienterrors.h](https://github.com/jeremydumais/CPP-SMTPClient-library/blob/master/src/smtpclienterrors.h)
 
-<br />
-
-## ForcedSecureSMTPClient class
-##### *OpenSSL is required
-
-##### Available methods
-```c++
-ForcedSecureSMTPClient(const char *pServerName, unsigned int pPort);
-unsigned int getCommandTimeout() const;
-const char *getCommunicationLog() const;
-const Credential *getCredentials() const;
-const char *getServerName() const;
-unsigned int getServerPort() const;
-void setCommandTimeout(unsigned int pTimeOutInSeconds);
-void setCredentials(const Credential &pCredential);
-void setServerName(const char *pServerName);
-void setServerPort(unsigned int pPort);
-void setKeepUsingBaseSendCommands(bool pValue);    
-static char *getErrorMessage(int errorCode); 
-static int getErrorMessage_r(int errorCode, char *errorMessagePtr, const size_t maxLength);
-int sendMail(const Message &pMsg);
-```
-
-##### ForcedSecureSMTPClient sendMail method Return Codes
-
-See the files [socketerrors.h](https://github.com/jeremydumais/CPP-SMTPClient-library/blob/master/src/socketerrors.h), [sslerrors.h](https://github.com/jeremydumais/CPP-SMTPClient-library/blob/master/src/sslerrors.h) and [smtpclienterrors.h](https://github.com/jeremydumais/CPP-SMTPClient-library/blob/master/src/smtpclienterrors.h)
-
-<br />
-
-## OpportunisticSecureSMTPClient class
-##### *OpenSSL is required
-
-##### Available methods
-```c++
-OpportunisticSecureSMTPClient(const char *pServerName, unsigned int pPort);
-unsigned int getCommandTimeout() const;
-const char *getCommunicationLog() const;
-const Credential *getCredentials() const;
-const char *getServerName() const;
-unsigned int getServerPort() const;
-void setCommandTimeout(unsigned int pTimeOutInSeconds);
-void setCredentials(const Credential &pCredential);
-void setServerName(const char *pServerName);
-void setServerPort(unsigned int pPort);
-void setKeepUsingBaseSendCommands(bool pValue);    
-static char *getErrorMessage(int errorCode); 
-static int getErrorMessage_r(int errorCode, char *errorMessagePtr, const size_t maxLength);
-int sendMail(const Message &pMsg);
-```
-
-##### OpportunisticSecureSMTPClient sendMail method Return Codes
-
-See the files [socketerrors.h](https://github.com/jeremydumais/CPP-SMTPClient-library/blob/master/src/socketerrors.h), [sslerrors.h](https://github.com/jeremydumais/CPP-SMTPClient-library/blob/master/src/sslerrors.h) and [smtpclienterrors.h](https://github.com/jeremydumais/CPP-SMTPClient-library/blob/master/src/smtpclienterrors.h)
-
-<br />
-
 ## MessageAddress class
 
-##### Available methods
-```c++
-explicit MessageAddress(const char *pEmailAddress, const char *pDisplayName = "");
-explicit operator std::string() const;
-const char *getEmailAddress() const;
-const char *getDisplayName() const;
-```	
+### Available methods
 
-<br />
+```c++
+explicit MessageAddress(const std::string &pEmailAddress, const std::string &pDisplayName = "");
+explicit operator std::string() const;
+std::string getEmailAddress() const;
+std::string getDisplayName() const;
+jed_utils::MessageAddress toStdMessageAddress() const;
+```
 
 ## Attachment class
 
-##### Available methods
-```c++
-explicit Attachment(const char *pFilename, const char *pName = "");
-const char *getName() const;
-const char *getFilename() const;
-const char *getBase64EncodedFile() const;
-const char *getMimeType() const;
-```	
+### Available methods
 
-<br />
+```c++
+explicit Attachment(const std::string pFilename, const std::string &pName = "");
+std::string getName() const;
+std::string getFilename() const;
+std::string getBase64EncodedFile() const;
+std::string getMimeType() const;
+jed_utils::Attachment toStdAttachment() const;
+```
 
 ## PlaintextMessage class
 
-##### Available methods
+### Available methods
+
 ```c++
 PlaintextMessage(const MessageAddress &pFrom,
-	const MessageAddress &pTo,
-	const char *pSubject,
-	const char *pBody,
-	const MessageAddress *pCc = nullptr,
-	const MessageAddress *pBcc = nullptr,
-	const Attachment pAttachments[] = nullptr,
-	size_t pAttachmentsSize = 0);
-PlaintextMessage(const MessageAddress &pFrom,
-	const MessageAddress pTo[],
-	size_t pToCount,
-	const char *pSubject,
-	const char *pBody,
-	const MessageAddress pCc[] = nullptr,
-	size_t pCcCount = 0,
-	const MessageAddress pBcc[] = nullptr,
-	size_t pBccCount = 0,
-	const Attachment pAttachments[] = nullptr,
-	size_t pAttachmentsSize = 0);
-const char *getMimeType() const override;
+    const std::vector<MessageAddress> &pTo,
+    const std::string &pSubject,
+    const std::string &pBody,
+    const std::vector<MessageAddress> &pCc = {},
+    const std::vector<MessageAddress> &pBcc = {},
+    const std::vector<Attachment> &pAttachments = {});
+std::string getMimeType() const override;
 const MessageAddress &getFrom() const;
-MessageAddress **getTo() const;
+const std::vector<MessageAddress> &getTo() const;
 size_t getToCount() const;
-const char *getSubject() const;
-const char *getBody() const;
-MessageAddress **getCc() const;
+std::string getSubject() const;
+std::string getBody() const;
+const std::vector<MessageAddress> &getCc() const;
 size_t getCcCount() const;
-MessageAddress **getBcc() const;
+const std::vector<MessageAddress> &getBcc() const;
 size_t getBccCount() const;
-Attachment **getAttachments() const;
+const std::vector<Attachment> &getAttachments() const;
 size_t getAttachmentsCount() const;
-```	
-
-<br />
+```
 
 ## HTMLMessage class
 
-##### Available methods
+### Available methods
 ```c++
 HTMLMessage(const MessageAddress &pFrom,
-	const MessageAddress &pTo,
-	const char *pSubject,
-	const char *pBody,
-	const MessageAddress *pCc = nullptr,
-	const MessageAddress *pBcc = nullptr,
-	const Attachment *pAttachments = nullptr,
-	size_t pAttachmentsSize = 0);
-HTMLMessage(const MessageAddress &pFrom,
-	const MessageAddress pTo[],
-	size_t pToCount,
-	const char *pSubject,
-	const char *pBody,
-	const MessageAddress pCc[] = nullptr,
-	size_t pCcCount = 0,
-	const MessageAddress pBcc[] = nullptr,
-	size_t pBccCount = 0,
-	const Attachment pAttachments[] = nullptr,
-	size_t pAttachmentsSize = 0);
-const char *getMimeType() const override;
+    const std::vector<MessageAddress> &pTo,
+    const std::string &pSubject,
+    const std::string &pBody,
+    const std::vector<MessageAddress> &pCc = {},
+    const std::vector<MessageAddress> &pBcc = {},
+    const std::vector<Attachment> &pAttachments = {});
+std::string getMimeType() const override;
 const MessageAddress &getFrom() const;
-MessageAddress **getTo() const;
+const std::vector<MessageAddress> &getTo() const;
 size_t getToCount() const;
-const char *getSubject() const;
-const char *getBody() const;
-MessageAddress **getCc() const;
+std::string getSubject() const;
+std::string getBody() const;
+const std::vector<MessageAddress> &getCc() const;
 size_t getCcCount() const;
-MessageAddress **getBcc() const;
+const std::vector<MessageAddress> &getBcc() const;
 size_t getBccCount() const;
-Attachment **getAttachments() const;
+const std::vector<Attachment> &getAttachments() const;
 size_t getAttachmentsCount() const;
-```	
-
-<br />
+```
 
 ## Credential class
 
-##### Available methods
+### Available methods
 ```c++
-Credential(const char *pUsername, const char *pPassword);
-const char *getUsername() const;
-const char *getPassword() const;
-void setUsername(const char *pUsername);
-void setPassword(const char *pPassword);
+Credential(const std::string &pUsername, const std::string &pPassword);
+std::string getUsername() const;
+std::string getPassword() const;
+void setUsername(const std::string &pUsername);
+void setPassword(const std::string &pPassword);
 ```
