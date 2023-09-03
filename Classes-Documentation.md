@@ -115,8 +115,10 @@ jed_utils::MessageAddress toStdMessageAddress() const;
 
 ```c++
 explicit Attachment(const std::string pFilename, const std::string &pName = "");
+void setContentId(const std::string &pContentId);
 std::string getName() const;
 std::string getFilename() const;
+std::string getContentId() const;
 std::string getBase64EncodedFile() const;
 std::string getMimeType() const;
 jed_utils::Attachment toStdAttachment() const;

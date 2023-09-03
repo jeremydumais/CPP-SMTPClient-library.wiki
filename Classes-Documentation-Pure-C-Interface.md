@@ -112,8 +112,10 @@ const char *getDisplayName() const;
 
 ```c++
 explicit Attachment(const char *pFilename, const char *pName = "");
+void setContentId(const char *pContentId);
 const char *getName() const;
 const char *getFilename() const;
+const char *getContentId() const;
 const char *getBase64EncodedFile() const;
 const char *getMimeType() const;
 ```
