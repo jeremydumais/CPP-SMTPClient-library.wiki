@@ -137,8 +137,8 @@ cmake -DOPENSSL_ROOT_DIR=C:\openssl\x64 -DOPENSSL_INCLUDE_DIRECTORY=C:\openssl\x
     cmake --build . --config Debug
 ```
 
-The resulting library smtpclient.dll should be created in the folder build\Debug
-or build\Release depending on the build mode you have chosen.
+The resulting library smtpclient.dll should be created in the folder build\bin\Debug
+or build\bin\Release depending on the build mode you have chosen.
 
 ---
 
