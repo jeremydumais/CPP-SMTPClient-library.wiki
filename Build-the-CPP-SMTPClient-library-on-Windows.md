@@ -69,7 +69,7 @@ following command depending on the version and the mode you want:
 #### 32 bits (x86)
 
 ```bash
-    cmake -DCMAKE_GENERATOR_PLATFORM=Win32 -DCMAKE_BUILD_TYPE=Release -T host=x86 ..
+    cmake -DCMAKE_GENERATOR_PLATFORM=Win32 -T host=x86 ..
 ```
 
 ### Debug mode
@@ -144,13 +144,13 @@ cmake -DOPENSSL_ROOT_DIR=C:\openssl\x64 -DOPENSSL_INCLUDE_DIRECTORY=C:\openssl\x
 #### 64 bits (x64)
 
 ```bash
-    cmake --build .
+    cmake --build . --config Debug
 ```
 
 #### 32 bits (x86)
 
 ```bash
-    cmake --build .
+    cmake --build . --config Debug
 ```
 
 The resulting library smtpclient.dll should be created in the folder build\Debug
