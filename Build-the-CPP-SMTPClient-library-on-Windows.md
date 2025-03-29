@@ -127,27 +127,11 @@ cmake -DOPENSSL_ROOT_DIR=C:\openssl\x64 -DOPENSSL_INCLUDE_DIRECTORY=C:\openssl\x
 
 ### Release mode
 
-#### 64 bits (x64)
-
-```bash
-    cmake --build . --config Release
-```
-
-#### 32 bits (x86)
-
 ```bash
     cmake --build . --config Release
 ```
 
 ### Debug mode
-
-#### 64 bits (x64)
-
-```bash
-    cmake --build . --config Debug
-```
-
-#### 32 bits (x86)
 
 ```bash
     cmake --build . --config Debug
