@@ -13,13 +13,13 @@ Once installed, you need to start a command prompt as an admin and type the
 following command:
 
 ```bash
-    choco install openssl
+choco install openssl
 ```
 
 *If you want the 32 bits version use the following command:*
 
 ```bash
-    choco install --forceX86 openssl
+choco install --forceX86 openssl
 ```
 
 The resulting files will then be in C:\Program Files\OpenSSL-Win64 or
@@ -42,18 +42,27 @@ installation folder. (Ex: C:\openssl\x64)
 It is recommended to close and reopen your Windows session to make sure
 that your environment variables are refreshed.
 
-## 2 - Preparing the build folder
+## 2 - Getting the CPP-SMTP-Library source code
+
+Navigate to the folder where you want the solution to be and then enter the
+following command:
+
+```bash
+git clone https://github.com/jeremydumais/CPP-SMTPClient-library.git
+```
+
+## 3 - Preparing the build folder
 
 When building CPP-SMTPClient-library as a standalone project, the typical
 workflow starts with:
 
 ```bash
-    cd "installation folder"
-    mkdir build
-    cd build
+cd CPP-SMTPClient-library
+mkdir build
+cd build
 ```
 
-## 3 - Configuration and generation
+## 4 - Configuration and generation
 
 The next step is to configure and generate project files. Enter one of the
 following command depending on the version and the mode you want:
@@ -63,13 +72,13 @@ following command depending on the version and the mode you want:
 #### 64 bits (x64)
 
 ```bash
-    cmake ..
+cmake ..
 ```
 
 #### 32 bits (x86)
 
 ```bash
-    cmake -DCMAKE_GENERATOR_PLATFORM=Win32 -T host=x86 ..
+cmake -DCMAKE_GENERATOR_PLATFORM=Win32 -T host=x86 ..
 ```
 
 ### Debug mode
@@ -77,13 +86,25 @@ following command depending on the version and the mode you want:
 #### 64 bits (x64)
 
 ```bash
-    cmake -DCMAKE_BUILD_TYPE=Debug ..
+cmake -DCMAKE_BUILD_TYPE=Debug ..
 ```
 
 #### 32 bits (x86)
 
 ```bash
-    cmake -DCMAKE_GENERATOR_PLATFORM=Win32 -DCMAKE_BUILD_TYPE=Debug -T host=x86 ..
+cmake -DCMAKE_GENERATOR_PLATFORM=Win32 -DCMAKE_BUILD_TYPE=Debug -T host=x86 ..
+```
+
+### Static library
+
+By default the library is build as dynamic, meaning the library will be stored
+in a separate file (.dll file extension).
+
+If you want to build the library as static you need to turn off the CMake flag
+BUILD_SHARED_LIBS.
+
+```bash
+cmake -DBUILD_SHARED_LIBS=OFF ..
 ```
 
 ### Troubleshooting OpenSSL folders and library files
@@ -123,18 +144,18 @@ Ex:
 cmake -DOPENSSL_ROOT_DIR=C:\openssl\x64 -DOPENSSL_INCLUDE_DIRECTORY=C:\openssl\x64\include -DOPENSSL_LIBRARY_DIRECTORY=C:\openssl\x64\lib -DOPENSSL_CRYPTO_LIBRARY=crypto -DOPENSSL_SSL_LIBRARY=ssl ..
 ```
 
-## 4 - Building the library
+## 5 - Building the library
 
 ### Release mode
 
 ```bash
-    cmake --build . --config Release
+cmake --build . --config Release
 ```
 
 ### Debug mode
 
 ```bash
-    cmake --build . --config Debug
+cmake --build . --config Debug
 ```
 
 The resulting library smtpclient.dll should be created in the folder build\bin\Debug
