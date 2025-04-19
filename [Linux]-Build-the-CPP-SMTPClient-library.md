@@ -143,7 +143,7 @@ sudo make install
 
 The next step is to consume the library from your own solution.
 Follow this guide to for more information:
-[How to consume the CPP-SMTP-Library in your application](https://github.com/jeremydumais/CPP-SMTPClient-library/wiki/How-to-consume-the-SMTP-client-library-in-your-application.md)
+[How to consume the CPP-SMTP-Library in your application](https://github.com/jeremydumais/CPP-SMTPClient-library/wiki/How-to-consume-the-SMTP-client-library-in-your-application)
 
 
 If you want to uninstall the library, simply run the following command:
