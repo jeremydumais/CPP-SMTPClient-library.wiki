@@ -29,11 +29,11 @@ CPP-SMTPClient-library require OpenSSL so you can download one the precompiled v
 <br/>
 
 ![Linux](https://img.shields.io/badge/OS-Linux-yellow?logo=linux)<br/>
-[Build the CPP-SMTPClient-library on Linux](https://github.com/jeremydumais/CPP-SMTPClient-library/wiki/Build-the-CPP-SMTPClient-library-on-Linux)
+[Build the CPP-SMTPClient-library on Linux](https://github.com/jeremydumais/CPP-SMTPClient-library/wiki/%5BLinux%5D-Build-the-CPP-SMTPClient-library)
 
 ![Windows](https://img.shields.io/badge/OS-Windows-blue?logo=windows)<br/>
-[Build the CPP-SMTPClient-library on Windows](https://github.com/jeremydumais/CPP-SMTPClient-library/wiki/Build-the-CPP-SMTPClient-library-on-Windows)
+[Build the CPP-SMTPClient-library on Windows](https://github.com/jeremydumais/CPP-SMTPClient-library/wiki/%5BWindows%5D-Build-the-CPP-SMTPClient-library)
 
 ![macOS](https://img.shields.io/badge/OS-macOS-lightgrey?logo=apple)<br/>
-[Build the CPP-SMTPClient-library on macOS](https://github.com/jeremydumais/CPP-SMTPClient-library/wiki/Build-the-CPP-SMTPClient-library-on-macOS)
+[Build the CPP-SMTPClient-library on macOS](https://github.com/jeremydumais/CPP-SMTPClient-library/wiki/%5BmacOS%5D-Build-the-CPP-SMTPClient-library)
 
