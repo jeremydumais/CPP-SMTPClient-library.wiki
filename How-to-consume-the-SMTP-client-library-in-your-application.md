@@ -1,39 +1,26 @@
-# Generic Build Instructions
+# How to consume the CPP-SMTPClient-library in your application
 
-## Setup
+## Method 1 - Find the CPP-SMTPClient-library that was previously installed
 
-To build CPP-SMTPClient-library, you need to tell your build
-system where to find its headers and source files. The exact way to do it
-depends on which build system you use, and is usually straightforward.
+Once the library has been compiled and installed, you can use it in your own
+application by using using find_package().
 
-## Build with CMake
+Example of CMakeLists.txt or your project that will consume the CPP-SMTPClient-library:
 
-CPP-SMTPClient-library comes with a CMake build script ([CMakeLists.txt](https://github.com/jeremydumais/CPP-SMTPClient-library/blob/master/CMakeLists.txt))
-that can be used on a wide range of platforms ("C" stands for cross-platform.).
-If you don't have CMake installed already, you can download it for free from
-<http://www.cmake.org/>.
+```cmake
+cmake_minimum_required(VERSION 3.16)
 
-CMake works by generating native makefiles or build projects that can be used in
-the compiler environment of your choice. You can either build CPP-SMTPClient-library as a
-standalone project or it can be incorporated into an existing CMake build for
-another project.
+project("SimpleClientApp" C CXX)
+find_package(smtpclient REQUIRED)
+set(CMAKE_CXX_STANDARD 17)
 
-#### Windows and OpenSSL (for CPP-SMTPClient-library version 1.1.0 and later)
-CPP-SMTPClient-library require OpenSSL so you can download one the precompiled version here: https://www.npcglib.org/~stathis/blog/precompiled-openssl/.
+add_executable(simpleclientapp main.cpp)
+target_link_libraries(simpleclientapp smtpclient::smtpclient)
+```
 
-<br/>
+---
 
-## Standalone CMake Project
-<br/>
-
-[Build the CPP-SMTPClient-library on Linux](https://github.com/jeremydumais/CPP-SMTPClient-library/wiki/Build-the-CPP-SMTPClient-library-on-Linux)
-
-[Build the CPP-SMTPClient-library on Windows](https://github.com/jeremydumais/CPP-SMTPClient-library/wiki/Build-the-CPP-SMTPClient-library-on-Windows)
-
-
-<br/>
-
-## Incorporating Into An Existing CMake Project
+## Method 2 - Incorporating Into An Existing CMake Project (Without installing)
 
 If you want to use CPP-SMTPClient-library in a project which already uses CMake, then a more
 robust and flexible approach is to build CPP-SMTPClient-library as part of that project directly.

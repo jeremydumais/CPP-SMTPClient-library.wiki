@@ -62,6 +62,15 @@ BUILD_SHARED_LIBS.
 cmake -DBUILD_SHARED_LIBS=OFF ..
 ```
 
+### Including unit tests
+
+The library unit tests will not be built by default. To include them just add
+the BUILD_TESTING=ON to the configure command.
+
+```bash
+cmake -DBUILD_TESTING=ON ..
+```
+
 ### Troubleshooting OpenSSL folders and library files
 
 During the configuration and generation phase you will see if CMake was able
@@ -124,5 +133,22 @@ cmake --build . --config Debug
 
 The resulting library libsmtpclient.a should be created in that current folder (build).
 
----
+## 6 - Installing the library
+
+From the build folder run the following command :
+
+```bash
+sudo make install
+```
+
+The next step is to consume the library from your own solution.
+Follow this guide to for more information:
+[How to consume the CPP-SMTP-Library in your application](https://github.com/jeremydumais/CPP-SMTPClient-library/wiki/How-to-consume-the-SMTP-client-library-in-your-application.md)
+
+
+If you want to uninstall the library, simply run the following command:
+
+```bash
+sudo make uninstall
+```
 
