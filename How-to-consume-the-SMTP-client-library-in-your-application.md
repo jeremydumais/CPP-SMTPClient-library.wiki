@@ -20,7 +20,85 @@ target_link_libraries(simpleclientapp smtpclient::smtpclient)
 
 ---
 
-## Method 2 - Incorporating Into An Existing CMake Project (Without installing)
+## Method 2 - Fetching the Library with Conan
+
+The easiest and most scalable way to integrate the CPP-SMTPClient-library into
+your project is by using the [Conan package manager](https://conan.io/]). Conan simplifies dependency
+management and ensures that the right versions of your libraries are retrieved
+and integrated automatically.
+
+### 📦 Step 1: Add Conan to Your Project
+
+If you haven't already, install Conan:
+
+```bash
+pip install conan
+```
+
+Then, initialize Conan in your project folder:
+
+```bash
+conan profile detect --force
+```
+
+### 🔧 Step 2: Add cpp-smtpclient-library as a Dependency
+Create or update your conanfile.txt or conanfile.py. Here’s how to do it with conanfile.txt:
+
+```ini
+[requires]
+cpp-smtpclient-library/1.1.10
+
+[generators]
+CMakeDeps
+CMakeToolchain
+```
+
+Or if you're using conanfile.py:
+
+```python
+from conan import ConanFile
+
+class MyProjectConan(ConanFile):
+    name = "myproject"
+    version = "1.0"
+    settings = "os", "compiler", "build_type", "arch"
+    requires = "cpp-smtpclient-library/1.1.10"
+    generators = "CMakeDeps", "CMakeToolchain"
+```
+
+### ⚙️ Step 3: Install Dependencies
+Run the following command in your project root to install the required packages:
+
+```bash
+conan install . --output-folder=build --build=missing
+```
+
+💡 This downloads the cpp-smtpclient-library and generates the necessary configuration files for CMake.
+
+### 🛠️ Step 4: Configure Your CMakeLists.txt
+In your top-level CMakeLists.txt, link against the library like this:
+
+```cmake
+cmake_minimum_required(VERSION 3.15)
+project(myproject)
+
+# Enable CMake toolchain integration
+include(${CMAKE_BINARY_DIR}/conan_toolchain.cmake)
+
+# Add your source files
+add_executable(myproject main.cpp)
+
+# Link against the SMTP client library
+find_package(smtpclient CONFIG REQUIRED)
+target_link_libraries(myproject PRIVATE smtpclient::smtpclient)
+```
+
+✅ You're All Set!
+Now you can use the SMTPClient and related classes in your application as usual. This method ensures you always get the correct version of the library and is ideal for CI/CD pipelines or team projects.
+
+---
+
+## Method 3 - Incorporating Into An Existing CMake Project (Without installing)
 
 If you want to use CPP-SMTPClient-library in a project which already uses CMake, then a more
 robust and flexible approach is to build CPP-SMTPClient-library as part of that project directly.
