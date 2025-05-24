@@ -35,14 +35,14 @@ If you haven't already, install Conan:
 pip install conan
 ```
 
-Then, initialize Conan in your project folder:
+Then, initialize your Conan profile:
 
 ```bash
 conan profile detect --force
 ```
 
-### 🔧 Step 2: Add cpp-smtpclient-library as a Dependency
-Create or update your conanfile.txt or conanfile.py. Here’s how to do it with conanfile.txt:
+### 🔧 Step 2: Add cpp-smtpclient-library as a Dependency to your project.
+Create or update your conanfile.txt or conanfile.py in your project folder. Here’s how to do it with conanfile.txt:
 
 ```ini
 [requires]
@@ -74,6 +74,12 @@ conan install . --output-folder=build --build=missing
 ```
 
 💡 This downloads the cpp-smtpclient-library and generates the necessary configuration files for CMake.
+
+By default, Conan installs dependencies using the Release build type. To ensure compatibility, you should also configure your CMake project to build in Release mode.
+
+If you're building your project in Debug mode (for example, during development or when debugging), make sure to also install the Conan dependencies in Debug mode to avoid mismatched binaries.
+
+⚠️ Mixing build types (e.g., linking Debug and Release binaries) can lead to undefined behavior, linker errors, or crashes. Always match the build type between your application and the libraries it depends on.
 
 ### 🛠️ Step 4: Configure Your CMakeLists.txt
 In your top-level CMakeLists.txt, link against the library like this:
