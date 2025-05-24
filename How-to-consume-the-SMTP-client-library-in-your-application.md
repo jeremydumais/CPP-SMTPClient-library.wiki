@@ -27,7 +27,7 @@ your project is by using the [Conan package manager](https://conan.io/]). Conan 
 management and ensures that the right versions of your libraries are retrieved
 and integrated automatically.
 
-### 📦 Step 1: Add Conan to Your Project
+### 📦 Step 1: Ensure Conan is installed on your system
 
 If you haven't already, install Conan:
 
