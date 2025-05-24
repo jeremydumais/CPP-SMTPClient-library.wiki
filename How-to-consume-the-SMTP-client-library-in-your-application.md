@@ -41,7 +41,7 @@ Then, initialize your Conan profile:
 conan profile detect --force
 ```
 
-### 🔧 Step 2: Add cpp-smtpclient-library as a Dependency to your project.
+### 🔧 Step 2: Add cpp-smtpclient-library as a dependency to your project.
 Create or update your conanfile.txt or conanfile.py in your project folder. Here’s how to do it with conanfile.txt:
 
 ```ini
