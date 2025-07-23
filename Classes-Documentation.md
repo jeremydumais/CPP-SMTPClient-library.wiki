@@ -2,10 +2,6 @@
 
 ![From in version 1.1.5+](https://img.shields.io/badge/From_in_version-1.1.5+-green)
 
-## Class diagram
-
-[![Class diagram](https://github.com/jeremydumais/CPP-SMTPClient-library/raw/medias/images/class_diagram.png)](https://github.com/jeremydumais/CPP-SMTPClient-library/raw/medias/images/class_diagram.png)
-
 ## Available classes
 
 *All classes are located in the jed_utils::cpp namespace*
@@ -32,6 +28,7 @@ bool getBatchMode() const;
 unsigned int getCommandTimeout() const;
 std::string getCommunicationLog() const;
 const Credential *getCredentials() const;
+LogLevel getLogLevel() const;
 bool getAcceptSelfSignedCert() const;
 void setServerName(const std::string &pServerName);
 void setServerPort(unsigned int pPort);
@@ -42,6 +39,7 @@ void setAcceptSelfSignedCert(bool pValue);
 void setKeepUsingBaseSendCommands(bool pValue);
 static std::string getErrorMessage(int errorCode);
 static int getErrorMessage_r(int errorCode, std::string &errorMessage);
+void setLogLevel(LogLevel level);
 int sendMail(const jed_utils::Message &pMsg);
 ```
 
@@ -63,6 +61,7 @@ bool getBatchMode() const;
 unsigned int getCommandTimeout() const;
 std::string getCommunicationLog() const;
 const Credential *getCredentials() const;
+LogLevel getLogLevel() const;
 void setServerName(const std::string &pServerName);
 void setServerPort(unsigned int pPort);
 void setBatchMode(bool pEnabled);
@@ -71,6 +70,7 @@ void setCredentials(const Credential &pCredential);
 void setKeepUsingBaseSendCommands(bool pValue);
 static std::string getErrorMessage(int errorCode);
 static int getErrorMessage_r(int errorCode, std::string &errorMessage);
+void setLogLevel(LogLevel level);
 int sendMail(const Message &pMsg);
 ```
 
@@ -90,6 +90,7 @@ bool getBatchMode() const;
 unsigned int getCommandTimeout() const;
 std::string getCommunicationLog() const;
 const Credential *getCredentials() const;
+LogLevel getLogLevel() const;
 void setServerName(const std::string &pServerName);
 void setServerPort(unsigned int pPort);
 void setBatchMode(bool pEnabled);
@@ -98,6 +99,7 @@ void setCredentials(const Credential &pCredential);
 void setKeepUsingBaseSendCommands(bool pValue);
 static std::string getErrorMessage(int errorCode);
 static int getErrorMessage_r(int errorCode, std::string &errorMessage);
+void setLogLevel(LogLevel level);
 int sendMail(const Message &pMsg);
 ```
 
