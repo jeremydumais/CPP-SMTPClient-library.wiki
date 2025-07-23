@@ -1,9 +1,5 @@
 # Classes documentation (Pure C Interface)
 
-## Class diagram
-
-[![Class diagram](https://github.com/jeremydumais/CPP-SMTPClient-library/raw/medias/images/pure_c_interface_class_diagram.png)](https://github.com/jeremydumais/CPP-SMTPClient-library/raw/medias/images/pure_c_interface_class_diagram.png)
-
 ## Available classes
 
 *All classes are located in the jed_utils namespace*
@@ -30,6 +26,7 @@ bool getBatchMode() const;
 unsigned int getCommandTimeout() const;
 const char *getCommunicationLog() const;
 const Credential *getCredentials() const;
+LogLevel getLogLevel() const;
 bool getAcceptSelfSignedCert() const;
 void setServerName(const char *pServerName);
 void setServerPort(unsigned int pPort);
@@ -40,6 +37,7 @@ void setAcceptSelfSignedCert(bool pValue);
 void setKeepUsingBaseSendCommands(bool pValue);
 static char *getErrorMessage(int errorCode);
 static int getErrorMessage_r(int errorCode, char *errorMessagePtr, const size_t maxLength);
+void setLogLevel(LogLevel level);
 int sendMail(const Message &pMsg);
 ```
 
@@ -61,6 +59,7 @@ bool getBatchMode() const;
 unsigned int getCommandTimeout() const;
 const char *getCommunicationLog() const;
 const Credential *getCredentials() const;
+LogLevel getLogLevel() const;
 bool getAcceptSelfSignedCert() const;
 void setServerName(const char *pServerName);
 void setServerPort(unsigned int pPort);
@@ -71,6 +70,7 @@ void setAcceptSelfSignedCert(bool pValue);
 void setKeepUsingBaseSendCommands(bool pValue);
 static char *getErrorMessage(int errorCode);
 static int getErrorMessage_r(int errorCode, char *errorMessagePtr, const size_t maxLength);
+void setLogLevel(LogLevel level);
 int sendMail(const Message &pMsg);
 ```
 
@@ -90,6 +90,7 @@ bool getBatchMode() const;
 unsigned int getCommandTimeout() const;
 const char *getCommunicationLog() const;
 const Credential *getCredentials() const;
+LogLevel getLogLevel() const;
 void setServerName(const char *pServerName);
 void setServerPort(unsigned int pPort);
 void setBatchMode(bool pEnabled);
@@ -98,6 +99,7 @@ void setCredentials(const Credential &pCredential);
 void setKeepUsingBaseSendCommands(bool pValue);
 static char *getErrorMessage(int errorCode);
 static int getErrorMessage_r(int errorCode, char *errorMessagePtr, const size_t maxLength);
+void setLogLevel(LogLevel level);
 int sendMail(const Message &pMsg);
 ```
 
