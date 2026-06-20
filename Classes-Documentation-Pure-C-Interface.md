@@ -22,6 +22,7 @@
 OpportunisticSecureSMTPClient(const char *pServerName, unsigned int pPort);
 const char *getServerName() const;
 unsigned int getServerPort() const;
+const char *getEhloDomain() const;  // From version 1.1.14+ 
 bool getBatchMode() const;
 unsigned int getCommandTimeout() const;
 const char *getCommunicationLog() const;
@@ -30,6 +31,7 @@ LogLevel getLogLevel() const;
 bool getAcceptSelfSignedCert() const;
 void setServerName(const char *pServerName);
 void setServerPort(unsigned int pPort);
+void setEhloDomain(const char *pEhloDomain);  // From version 1.1.14+
 void setBatchMode(bool pEnabled);
 void setCommandTimeout(unsigned int pTimeOutInSeconds);
 void setCredentials(const Credential &pCredential);
@@ -55,6 +57,7 @@ See the files [socketerrors.h](https://github.com/jeremydumais/CPP-SMTPClient-li
 ForcedSecureSMTPClient(const char *pServerName, unsigned int pPort);
 const char *getServerName() const;
 unsigned int getServerPort() const;
+const char *getEhloDomain() const;  // From version 1.1.14+ 
 bool getBatchMode() const;
 unsigned int getCommandTimeout() const;
 const char *getCommunicationLog() const;
@@ -63,6 +66,7 @@ LogLevel getLogLevel() const;
 bool getAcceptSelfSignedCert() const;
 void setServerName(const char *pServerName);
 void setServerPort(unsigned int pPort);
+void setEhloDomain(const char *pEhloDomain);  // From version 1.1.14+
 void setBatchMode(bool pEnabled);
 void setCommandTimeout(unsigned int pTimeOutInSeconds);
 void setCredentials(const Credential &pCredential);
@@ -86,6 +90,7 @@ See the files [socketerrors.h](https://github.com/jeremydumais/CPP-SMTPClient-li
 SmtpClient(const char *pServerName, unsigned int pPort);
 const char *getServerName() const;
 unsigned int getServerPort() const;
+const char *getEhloDomain() const;  // From version 1.1.14+ 
 bool getBatchMode() const;
 unsigned int getCommandTimeout() const;
 const char *getCommunicationLog() const;
@@ -93,6 +98,7 @@ const Credential *getCredentials() const;
 LogLevel getLogLevel() const;
 void setServerName(const char *pServerName);
 void setServerPort(unsigned int pPort);
+void setEhloDomain(const char *pEhloDomain);  // From version 1.1.14+
 void setBatchMode(bool pEnabled);
 void setCommandTimeout(unsigned int pTimeOutInSeconds);
 void setCredentials(const Credential &pCredential);
